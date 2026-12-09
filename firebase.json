@@ -1,0 +1,32 @@
+{
+  "hosting": {
+    "public": "hosting-dist",
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "predeploy": [
+      "node -e \"const fs=require('fs');fs.mkdirSync('hosting-dist',{recursive:true});fs.copyFileSync('index.html','hosting-dist/index.html')\""
+    ],
+    "headers": [
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
+  }
+}
